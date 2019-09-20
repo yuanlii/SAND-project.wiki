@@ -4,3 +4,36 @@ window.onload = function() {
     //do something
 }
 ```
+
+Update node info:
+```d3.js
+// Update node info 
+function updateNodeInfo(d){
+    console.log('update --- ', d);
+
+    var plot = d3.select("#infobox")
+        .selectAll("g")
+        .data([d], function(d) {
+            console.log('data', d)
+            return d.properties.name; 
+        })
+    
+    // new case
+    var entering = plot.enter()
+        .append("svg:g")
+            .append("svg:text")
+                // .attr("dy", ".35em")
+                .attr("x", 100)
+                .attr("y", 100)
+                .attr("text-anchor", "middle")
+                .text(function(d){
+                    console.log('enter text', d.properties.name);
+                    return d.properties.name;
+                })
+                .attr("class","title");
+    
+    // remove case
+    plot.exit()
+        .remove();
+}
+```
