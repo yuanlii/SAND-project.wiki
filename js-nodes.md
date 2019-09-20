@@ -6,6 +6,7 @@ window.onload = function() {
 ```
 
 Update node info:
+在d3里append data, update data需要分三步：
 ```d3.js
 // Update node info 
 function updateNodeInfo(d){
