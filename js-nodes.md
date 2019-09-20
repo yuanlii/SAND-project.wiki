@@ -6,7 +6,8 @@ window.onload = function() {
 ```
 
 Update node info:
-在d3里append data, update data需要分三步：
+在d3里append data, update data需要分三步：在initialize的时候不需要先放入data, 而是在之后create new case的时候可以update
+
 ```d3.js
 // Update node info 
 function updateNodeInfo(d){
