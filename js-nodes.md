@@ -39,3 +39,12 @@ function updateNodeInfo(d){
         .remove();
 }
 ```
+
+d3 load data:
+```javascript
+function loadTraceData() {
+    data = d3.csv("trace_data_09232019.csv", function(data) {
+      console.log(data)
+    });
+}
+```
