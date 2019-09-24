@@ -40,7 +40,7 @@ function updateNodeInfo(d){
 }
 ```
 
-d3 load data:
+### d3 load data
 ```javascript
 function loadTraceData() {
     data = d3.csv("trace_data_09232019.csv", function(data) {
