@@ -408,6 +408,67 @@ a.forEach(function (element) {
 })
 ```
 
+## Map/Set
+Map是一组键值对的结构，具有极快的查找速度。
+```js
+var names = ['Michael', 'Bob', 'Tracy'];
+var scores = [95, 75, 85];
+```
+建一个map:
+```js
+var m = new Map([['Michael', 95], ['Bob', 75], ['Tracy', 85]]);
+m.get('Michael'); // 95
+```
+用new Map()来建一个new mapping, 然后用set来将value放入dictionary之中
+```js
+var m = new Map();
+m.set('Adam',97);
+m.set('Bob',90);
+m.has('Adam'); // 是否存在key 'Adam': true
+m.get('Adam'); // 67
+m.delete('Adam'); // 删除key 'Adam'
+```
+
+### Set
+```js
+var s1 = new Set(); // 空Set
+var s2 = new Set([1, 2, 3]); // 含1, 2, 3
+```
+用add添加元素：
+```js
+s.add(4);
+s; // Set {1, 2, 3, 4}
+```
+通过delete(key)方法可以删除元素：
+```js
+var s = new Set([1, 2, 3]);
+s; // Set {1, 2, 3}
+s.delete(3);
+```
+Map和Set是ES6标准新增的数据类型
+
+### Iterable
+具有iterable类型的集合可以通过新的for ... of循环来遍历。
+```js
+var a = ['A', 'B', 'C'];
+var s = new Set(['A', 'B', 'C']);
+var m = new Map([[1, 'x'], [2, 'y'], [3, 'z']]);
+for (var x of a) {
+    console.log(x); //遍历array
+}
+
+for (var x of s) {
+    console.log(x); //遍历set
+}
+
+for (var x of m) {
+    console.log(x[0] + '=' + x[1]); // 遍历map
+}
+
+```
+
+注意：for .. in...遍历得到的是key(包括index), for ... of ...遍历得到的是value本身
+
 ## 定义函数
 第一种定义函数的方式：
 ```js
