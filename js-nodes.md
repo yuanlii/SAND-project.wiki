@@ -322,6 +322,130 @@ address; // Uncaught ReferenceError: address is not defined
 ```
 使用解构赋值可以减少代码量，但是，需要在支持ES6解构赋值特性的现代浏览器中才能正常运行。目前支持解构赋值的浏览器包括Chrome，Firefox，Edge等。
 
+## 方法
+在一个对象中绑定函数，称为这个对象的方法。
+对对象的定义：
+```js
+var xiaoming = {
+    name: '小明',
+    birth: 1990
+};
+```
+可以给object绑定函数：
+```js
+var xiaoming = {
+    name: '小明',
+    birth: 1990,
+    age: function () {
+        var y = new Date().getFullYear();
+        return y - this.birth;
+    }
+};
+```
+绑定到对象上的函数称为方法，和普通函数也没啥区别
+在一个方法内部，this是一个特殊变量，它始终指向当前对象，也就是xiaoming这个变量。
 
+易错点：
+要保证this指向正确，必须用obj.xxx()的形式调用
+```js
+var fn = xiaoming.age; // 先拿到xiaoming的age函数
+fn(); // NaN
+```
+注意在function内嵌套function,也会导致this的指向undefined
 
+### Apply
+要指定函数的this指向哪个对象，可以用函数本身的apply方法，它接收两个参数，第一个参数就是需要绑定的this变量，第二个参数是Array，表示函数本身的参数。
+```js
+function getAge() {
+    var y = new Date().getFullYear();
+    return y - this.birth;
+}
 
+var xiaoming = {
+    name: '小明',
+    birth: 1990,
+    age: getAge
+};
+
+xiaoming.age(); // 25
+getAge.apply(xiaoming, []); // 25, this指向xiaoming, 参数为空
+```
+call类似
+```js
+function.apply(this变量, array) //需要以整个array的格式传入
+function.call(this变量, A,B,C...)  //按顺序传入
+```
+
+利用apply()，我们还可以动态改变函数的行为 => 写新function，基于旧function
+本章参考tutorial - [廖雪峰-方法](https://www.liaoxuefeng.com/wiki/1022910821149312/1023023754768768)
+
+## 高阶函数
+一个function作为input，parse进另一个function
+```js
+function add(x, y, f) {
+    return f(x) + f(y);
+}
+```
+
+### map/reduct
+```js
+var arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+var results = arr.map(pow); // [1, 4, 9, 16, 25, 36, 49, 64, 81]
+console.log(results);
+```
+- 在map()这个方法中传入pow这个function
+
+不用map()来实现，需要一个for loop：
+```js
+var f = function (x) {
+    return x * x;
+}; //js中每写一行都会有自动分号
+
+var arr = [1,2,3,4,5];
+var result = [];
+for (var i=0; i < arr.length; i++) {
+    result.push(f(arr[i]));
+}
+```
+### reduce
+Array的reduce()把一个函数作用在这个Array的[x1, x2, x3...]上，这个函数必须接收两个参数，reduce()把结果继续和序列的下一个元素做累积计算，其效果就是： --> 有点像recursion?
+```js
+[x1, x2, x3, x4].reduce(f) = f(f(f(x1, x2), x3), x4)
+```
+对array求和，用reduce来实现：
+```js
+var arr = [];
+arr.reduce(function (x,y) {
+    return x+y;
+})
+```
+
+一些练习：
+练习一：利用reduce()求积：
+```js
+function product(arr) {
+    var tr =  arr.reduce(function(x,y){
+        return x * y;   
+     });    
+  return tr;}
+```
+练习二 ：不要使用JavaScript内置的parseInt()函数， 利用map和reduce操作实现一个string2int()函数：
+```js
+function string2int(s) {
+    var ss = s.split('');  function toInt(x) {
+     return +x;  
+    }
+    
+    var number = ss.map(toInt);    
+    var num = number.reduce( (x,y) => x*10 +y);   
+    return num;
+}
+```
+练习三 ：请把用户输入的不规范的英文名字，变为首字母大写，其他小写的规范名字。输入：['adam', 'LISA', 'barT']，输出：['Adam', 'Lisa', 'Bart']。
+```js
+function normalize(arr) {
+    return arr.map(v=>v.substring(0,1).toUpperCase()
+        +v.substring(1,v.length).toLowerCase());
+}
+```
+参考[javascript official documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
