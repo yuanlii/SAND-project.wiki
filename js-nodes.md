@@ -232,8 +232,119 @@ var arr = ['A', 'B', 'C', 1, 2, 3];
 arr.join('-'); // 'A-B-C-1-2-3'
 ```
 
+## 对象
+- JavaScript的对象是一种无序的集合数据类型，它由若干键值对组成。
+- JavaScript用一个{...}表示一个对象，键值对以xxx: xxx形式申明，用,隔开。注意，最后一个键值对不需要在末尾加,，如果加了，有的浏览器（如低版本的IE）将报错。
+- JavaScript的对象是动态类型，你可以自由地给一个对象添加或删除属性
+```js
+var xiaoming = {
+    name: '小明'
+};
+xiaoming.age; // undefined
+xiaoming.age = 18; // 新增一个age属性
+xiaoming.age; // 18
+delete xiaoming.age; // 删除age属性
+xiaoming.age; // undefined
+delete xiaoming['name']; // 删除name属性
+xiaoming.name; // undefined
+delete xiaoming.school; // 删除一个不存在的school属性也不会报错
+```
+如果我们要检测xiaoming是否拥有某一属性，可以用in操作符：
+```js
+'name' in xiaoming; // true
+```
+
+## 条件判断
+if () {...} else {...}
+```js
+var age = 20;
+if (age >= 18) { // 如果age >= 18为true，则执行if语句块
+    alert('adult');
+} else { // 否则执行else语句块
+    alert('teenager');
+}
+```
+其中else语句是可选的。如果语句块只包含一条语句，那么可以省略{}：--> 小心，最好都加上
+
+### 多行条件判断
+```js
+if (...) {...} else if {...} else {...}
+```
 
 ## 循环遍历
+for循环:来循环执行语句块
+- 初始条件
+- 结束条件
+-递增条件
+
+一个例子：
+```js
+var arr = ['Apple', 'Google', 'Microsoft'];
+var i, x;
+for (i=0; i<arr.length; i++) {
+    x = arr[i];
+    console.log(x);
+}
+```
+for循环的3个条件都是可以省略的，如果没有退出循环的判断条件，就必须使用break语句退出循环，否则就是死循环
+
+### for ... in ..
+for循环的一个变体是for ... in循环，它可以把一个对象的所有属性依次循环出来：=> 相当于得到dictionary的keys
+```js
+var o = {
+    name: 'Jack',
+    age: 20,
+    city: 'Beijing'
+};
+for (var key in o) {
+    console.log(key);  // 'name', 'age', 'city'
+}
+```
+要过滤掉对象继承的属性，用hasOwnProperty()来实现:
+```js
+var o = {
+    name: 'Jack',
+    age: 20,
+    city: 'Beijing'
+};
+for (var key in o) {
+    if o.hasOwndProperty(key) {
+        console.log(key); // 'name', 'age', 'city'
+    }
+}
+```
+由于Array也是对象，而它的每个元素的索引被视为对象的属性，因此，for ... in循环可以直接循环出Array的索引：
+```js
+var a = ['A', 'B', 'C'];
+for (var i in a) {
+    console.log(i); // '0', '1', '2'
+    console.log(a[i]); // 'A', 'B', 'C'
+}
+```
+
+### While loop
+```js
+var x = 0;
+var n = 99;
+while (n > 0) {
+    x = x+n;
+    n = n-2;
+}
+x;
+```
+
+### do ... while
+最后一种循环是do { ... } while()循环，它和while循环的唯一区别在于，不是在每次循环开始的时候判断条件，而是在每次循环完成的时候判断条件：
+```js
+var n = 0;
+do {
+    n = n+1;
+} while  (n <100);
+n; // 100
+```
+用do { ... } while()循环要小心，循环体会至少执行1次，而for和while循环则可能一次都不执行。
+
+
 请利用循环遍历数组中的每个名字，并显示Hello, xxx!：
 ```js
 var arr = ['Bart', 'Lisa', 'Adam'];
@@ -251,7 +362,14 @@ i++;
 }
 ```
 
-
+用while loop遍历：
+```js
+var i = 0;
+while (i<arr.length) {
+    console.log(`hello, ${arr[i]}`);
+    i++;
+}
+```
 
 ### Generator
 for ... of ... vs. for .. in ..:
