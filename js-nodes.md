@@ -50,7 +50,7 @@ function loadTraceData() {
 ```
 
 请利用循环遍历数组中的每个名字，并显示Hello, xxx!：
-```
+```js
 var arr = ['Bart', 'Lisa', 'Adam'];
 arr.sort();  // 正序
 //倒序arr.reverse();
@@ -64,4 +64,26 @@ while(i<arr.length)
 console.log(`Hello,${arr[i]}`);
 i++;
 }
+```
+
+for ... of ... vs. for .. in ..:
+for..of..只循环自身元素：
+```js
+var a = ['A', 'B', 'C'];
+a.name = 'Hello';
+for (var x of a) {
+    console.log(x); // 'A', 'B', 'C'
+}
+```
+更好的方式是直接使用iterable内置的forEach方法：
+- 针对array:
+```js
+a.forEach(function (element, index, array) {
+```
+- 针对set:
+```js
+var s = new Set(['A', 'B', 'C']);
+s.forEach(function (element, sameElement, set) {
+    console.log(element);
+});
 ```
