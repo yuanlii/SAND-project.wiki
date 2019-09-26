@@ -824,3 +824,122 @@ console.log(r);
 ```
 
 参考[javascript official documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
+
+## Sort
+要按数字大小排序，我们可以这么写：
+```js
+var arr = [10, 20, 1, 2];
+arr.sort(function (x,y) {
+    if (x<y) {
+         return -1;
+    }
+    if ( x>y) {
+         return 1;
+    }
+    return 0;
+});
+console.log(arr); // [1, 2, 10, 20]
+```
+
+倒序排列：
+```js
+var arr = [10, 20, 1, 2];
+arr.sort(function (x, y) {
+    if (x < y) {
+        return 1;
+    }
+    if (x > y) {
+        return -1;
+    }
+    return 0;
+}); // [20, 10, 2, 1]
+```
+
+排序应该忽略大小写，按照字母序排序。
+```js
+var arr = ['Google', 'apple', 'Microsoft'];
+arr.sort(function (s1,s2) {
+    x1 = s1.toLowerCase();
+    x2 = s2.toLowerCase();
+    if (x1 < x2) {
+         return -1;
+    }
+    if (x1 > x2) {
+         return 1;
+    }
+    return 0;
+});
+```
+
+array的另一方法：
+- every()方法可以判断数组的所有元素是否满足测试条件。
+```js
+var arr = ['Apple', 'pear', 'orange'];
+console.log(arr.every(function (s) {
+    return s.length > 0;
+})); // true, 因为每个元素都满足s.length>0
+
+console.log(arr.every(function (s) {
+    return s.toLowerCase() === s;
+})); // false, 因为不是每个元素都全部是小写
+```
+- find():
+方法用于查找符合条件的第一个元素，如果找到了，返回这个元素，否则，返回undefined
+```js
+var arr = ['Apple', 'pear', 'orange'];
+console.log(arr.find(function (s) {
+    return s.toLowerCase() === s;
+})); // 'pear', 因为pear全部是小写
+
+console.log(arr.find(function (s) {
+    return s.toUpperCase() === s;
+})); // undefined, 因为没有全部是大写的元素
+```
+- findIndex()
+也是查找符合条件的第一个元素，不同之处在于findIndex()会返回这个元素的索引，如果没有找到，返回-1
+
+- forEach()
+把每个元素依次作用于传入的函数，但不会返回新的数组。forEach()常用于遍历数组
+```js
+var arr = ['Apple', 'pear', 'orange'];
+arr.forEach(console.log);
+//Apple
+//pear
+//orange
+```
+
+## 闭包 - 函数作为返回值 （important!)
+- [参考教程](https://www.liaoxuefeng.com/wiki/1022910821149312/1023021250770016)
+
+一般sum的function是这样的：
+```js
+function sum(arr) {
+    return arr.reduce(function (x,y) {
+         return x+y;
+    });
+}
+sum([1,2,3,4,5]); //15
+```
+假如在后面的function中需要再进行计算, 则可以return 一个function:
+```js
+function lazy_sum(arr) {
+    var sum = function () {
+         return arr.reduce(function (x,y) {
+              return x + y;
+         });
+    }
+    return sum;
+}
+```
+返回的是一个求和函数:
+```js
+var f = lazy_sum([1,2,3,4,5]); // function sum()
+```
+调用函数f时，才真正计算求和的结果：
+```js
+f(); // 15
+```
+当我们调用lazy_sum()时，每次调用都会返回一个新的函数;
+注意返回的函数并没有立刻执行，而是直到调用了f()才执行
+
+
