@@ -48,3 +48,20 @@ function loadTraceData() {
     });
 }
 ```
+
+请利用循环遍历数组中的每个名字，并显示Hello, xxx!：
+```
+var arr = ['Bart', 'Lisa', 'Adam'];
+arr.sort();  // 正序
+//倒序arr.reverse();
+
+for(var i=0;i<arr.length;i++)
+{console.log(`Hello,${arr[i]}`);}
+
+var i=0;
+while(i<arr.length)
+{
+console.log(`Hello,${arr[i]}`);
+i++;
+}
+```
