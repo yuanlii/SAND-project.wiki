@@ -1025,7 +1025,73 @@ var obj = {
 };
 obj.getAge(2015); // 25
 ```
-## TODO: 
-- 箭头函数 最后一道练习 - [link](https://www.liaoxuefeng.com/wiki/1022910821149312/1031549578462080)
-- generator
-(函数就基本学习一遍，需要反复回来温习)
+练习：请使用箭头函数简化排序时传入的函数：
+```js
+arr.sort((x, y) => {
+    return x-y;
+});
+console.log(arr); // [1, 2, 10, 20]
+```
+
+## generator
+一般定义函数：
+```js
+function foo(x) {
+    return x + x;
+}
+
+var r = foo(1);
+```
+函数只能返回一次，所以必须返回一个Array。如果换成generator，就可以一次返回一个数，不断返回多次。
+
+generator的写法：
+```js
+function* fib(max) {
+    var
+        t,
+        a = 0,
+        b = 1,
+        n = 0;
+    while (n < max) {
+        yield a;
+        [a, b] = [b, a + b];
+        n ++;
+    }
+    return;
+}
+```
+直接调用generator会报错：
+```js
+fib(5);
+```
+需要先赋给一个variable,然后再用next():
+```js
+var f = fib(5);
+f.next(); // {value: 0, done: false}
+f.next(); // {value: 1, done: false}
+f.next(); // {value: 1, done: false}
+f.next(); // {value: 2, done: false}
+f.next(); // {value: 3, done: false}
+f.next(); // {value: undefined, done: true}
+```
+done表示这个generator是否已经执行结束了。如果done为true，则value就是return的返回值。当执行到done为true时，这个generator对象就已经全部执行完毕，不要再继续调用next()了。
+
+第二个方法是直接用for ... of循环迭代generator对象，这种方式不需要我们自己判断done：
+```js
+for (var x of fib(10)) {
+    console.log(x); // 依次输出0, 1, 1, 2, 3, ...
+}
+```
+generator还有另一个巨大的好处，就是把异步回调代码变成“同步”代码。
+```ajax
+try {
+    r1 = yield ajax('http://url-1', data1);
+    r2 = yield ajax('http://url-2', data2);
+    r3 = yield ajax('http://url-3', data3);
+    success(r3);
+}
+catch (err) {
+    handle(err);
+}
+```
+- 看起来是同步，其实是异步
