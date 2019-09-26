@@ -66,6 +66,7 @@ i++;
 }
 ```
 
+### Generator
 for ... of ... vs. for .. in ..:
 for..of..只循环自身元素：
 ```js
@@ -86,4 +87,66 @@ var s = new Set(['A', 'B', 'C']);
 s.forEach(function (element, sameElement, set) {
     console.log(element);
 });
+```
+- Map的回调函数参数依次为value、key和map本身：
+```js
+var m = new Map([[1,'x'],[2, 'y'],[3, 'z']]);
+m.forEach(function) (value, key, map) {
+    console.log(value);
+});
+```
+- 最一般的情况，只需获得array里的element
+```js
+var a = ['A','B','C'];
+a.forEach(function (element) {
+    console.log(element);
+})
+```
+
+## 定义函数
+第一种定义函数的方式：
+```js
+function abs(x) {
+    if (x>=0) {
+        return x;
+    } else {
+        return -x;
+    }
+}
+```
+
+第二种定义函数的方式：(匿名函数）
+```js
+var abs = function (x) {
+    if (x>=0) {
+        return x;
+    } else {
+        return -x;
+    }
+}; 
+```
+但是，这个匿名函数赋值给了变量abs，所以，通过变量abs就可以调用该函数。
+上述两种定义完全等价，注意第二种方式按照完整语法需要在函数体末尾加一个;，表示赋值语句结束。
+
+arguments只在函数内部起作用，并且永远指向当前函数的调用者传入的所有参数, e.g.,:
+```js
+function foo (x) {
+    console.log('x= '+x);
+    for (var i=0; i<arguments.length; i++) {
+         console.log('arg '+i+'='+arguments[i]);
+    }
+}
+foo(100,200,300) 
+```
+利用arguments，你可以获得调用者传入的所有参数, e.g.,:
+```js
+function abs() {
+    if (arguments.length === 0) {
+        return 0;
+    }
+    var x = arguments[0];
+    return x >= 0 ? x : -x;
+}
+
+abs(10); // 10
 ```
