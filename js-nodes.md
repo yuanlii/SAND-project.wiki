@@ -942,4 +942,87 @@ f(); // 15
 当我们调用lazy_sum()时，每次调用都会返回一个新的函数;
 注意返回的函数并没有立刻执行，而是直到调用了f()才执行
 
+## 箭头函数
+ES6标准新增了一种新的函数：Arrow Function（箭头函数）。
+箭头函数相当于匿名函数，并且简化了函数定义
+```js
+x => x * x
+```
+相当于：
+```js
+function (x) {
+    return x * x;
+}
+```
+几种常见写法：
+1.只包含一个表达式, 省略 {...} 和return
+```js
+x => x*x;
+```
+2.包含多条语句, 不能省略{...}
+x => {...}
+```js
+x => {
+    if (x>0) {
+        return x * x;
+    }
+    else {
+        return -x*x;
+    }
+}
+```
+3.如果参数不是一个，就需要用括号()括起来：
+```js
+// 两个参数:
+(x, y) => x * x + y * y
+```
+4.要返回一个对象
+```js
+// SyntaxError:
+x => { foo: x }
+```
+应该改为
+```js
+/ ok:
+x => ({ foo: x })
+```
+
+### this:
+用this在箭头式function里面，可以一直指向object, 可以解决之前在function里定义function导致this指向不明报错的问题
+```js
+var obj = {
+    birth: 1990,
+    getAge: function () {
+        var b = this.birth; // 1990
+        var fn = () => new Date().getFullYear() - this.birth; // this指向obj对象
+        return fn();
+    }
+};
+obj.getAge(); // 25
+```
+对比之前：
+```js
+var obj = {
+    birth: 1990,
+    getAge: function () {
+        var b = this.birth; // 1990
+        var fn = function () {
+            return new Date().getFullYear() - this.birth; // this指向window或undefined
+        };
+        return fn();
+    }
+};
+```
+由于this在箭头函数中已经按照词法作用域绑定了，所以，用call()或者apply()调用箭头函数时，无法对this进行绑定:
+```js
+var obj = {
+    birth: 1990,
+    getAge: function (year) {
+        var b = this.birth; // 1990
+        var fn = (y) => y - this.birth; // this.birth仍是1990
+        return fn.call({birth:2000}, year);
+    }
+};
+obj.getAge(2015); // 25
+```
 
