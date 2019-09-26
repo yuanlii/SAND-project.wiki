@@ -1095,3 +1095,14 @@ catch (err) {
 }
 ```
 - 看起来是同步，其实是异步
+
+练习：要生成一个自增的ID，可以编写一个next_id()函数：-> 用generator实现
+```js
+function* next_id() {
+    var current_id = 0;
+    while (true) {
+        current_id ++;
+        yield current_id;
+    }
+}
+```
