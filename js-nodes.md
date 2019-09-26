@@ -1025,4 +1025,7 @@ var obj = {
 };
 obj.getAge(2015); // 25
 ```
-
+## TODO: 
+- 箭头函数 最后一道练习 - [link](https://www.liaoxuefeng.com/wiki/1022910821149312/1031549578462080)
+- generator
+(函数就基本学习一遍，需要反复回来温习)
