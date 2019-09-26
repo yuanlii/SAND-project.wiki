@@ -448,4 +448,13 @@ function normalize(arr) {
         +v.substring(1,v.length).toLowerCase());
 }
 ```
+
+练习4: 小明希望利用map()把字符串变成整数，他写的代码很简洁：
+```js
+var arr = ['1', '2', '3'];
+var r;
+r = arr.map(v=>+v);
+console.log(r);
+```
+
 参考[javascript official documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
