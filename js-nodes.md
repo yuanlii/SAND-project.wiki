@@ -49,6 +49,191 @@ function loadTraceData() {
 }
 ```
 
+## Js 基本语法
+一个完整的赋值语句：
+```js
+var x = 1;
+```
+JavaScript的语法和Java语言类似，每个语句以;结束，语句块用{...}。但是，JavaScript并不强制要求在每个语句的结尾加;，浏览器中负责执行JavaScript代码的引擎会自动在每个语句的结尾补上;。
+
+语句块是一组语句的集合，例如，下面的代码先做了一个判断，如果判断成立，将执行{...}中的所有语句：
+```js
+if (2 > 1) {
+    x = 1;
+    y = 2;
+    z = 3;
+}
+```
+注意:花括号{...}内的语句具有缩进，通常是4个空格。缩进不是JavaScript语法要求必须的，但缩进有助于我们理解代码的层
+
+两种注释方法：
+- // 注释一行
+- /*..*/ 注释多行
+
+JavaScript的对象是一组由键-值组成的无序集合： --> 类似dictionary?
+```js
+var person = {
+    name: 'Bob',
+    age: 20,
+    tags: ['js', 'web', 'mobile'],
+    city: 'Beijing',
+    hasCar: true,
+    zipcode: null
+};
+```
+上述person对象一共定义了6个键值对，其中每个键又称为对象的属性，例如，person的name属性为'Bob'，zipcode属性为null。
+
+### 变量赋值
+可以把任意数据类型赋值给变量，同一个变量可以反复赋值，而且可以是不同类型的变量，但是要注意只能用var申明一次，例如：
+```js
+var a = 123; // a的值是整数123
+a = 'ABC'; // a变为字符串
+```
+这种变量本身类型不固定的语言称之为动态语言, 区别于java等的静态语言。
+
+要显示变量内容：
+要显示变量的内容，可以用console.log(x)，打开Chrome的控制台就可以看到结果。
+使用console.log()代替alert()的好处是可以避免弹出烦人的对话框。
+
+如果一个变量没有通过var申明就被使用，那么该变量就自动被申明为全局变量：
+```js
+i = 10; // i现在是全局变量
+```
+使用var申明的变量则不是全局变量，它的范围被限制在该变量被申明的函数体内（函数的概念将稍后讲解），同名变量在不同的函数体内互不冲突。
+
+### strict模式
+不用var申明的变量会被视为全局变量，为了避免这一缺陷，所有的JavaScript代码都应该使用strict模式。
+
+## 字符串
+### 多行字符串：
+```js
+`这是一个
+多行
+字符串`;
+```
+
+### 模板字符串
+可以用加号将多行字符串连起来：
+```js
+var name = '小明';
+var age = 20;
+var message = '你好, ' + name + ', 你今年' + age + '岁了!';
+alert(message);
+```
+
+ES6新增了一种模板字符串，表示方法和上面的多行字符串一样，但是它会自动替换字符串中的变量：
+```js
+var name = '小明';
+var age = 20;
+var message = `你好, ${name}, 你今年${age}岁了!`;
+alert(message);
+```
+### 大小写
+toUpperCase()把一个字符串全部变为大写:
+```js
+var s='Hello';
+s.toUpperCase();
+```
+toLowerCase()把一个字符串全部变为小写：
+
+### indexOf()
+```js
+var s= 'hello, world';
+s.indexOf('world'); // 返回7
+s.indexOf('World'); // 没有找到指定的子串，返回-1
+```
+### substring
+substring()返回指定索引区间的子串：
+```js
+var s = 'hello, world'
+s.substring(0,5); // 从索引0开始到5（不包括5），返回'hello'
+```
+
+## 数组 (Array)
+- 要取得Array的长度，直接访问length属性
+- indexOf()
+- slice()
+```js
+var arr = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+arr.slice(0, 3); // 从索引0开始，到索引3结束，但不包括索引3: ['A', 'B', 'C']
+arr.slice(3); // 从索引3开始到结束: ['D', 'E', 'F', 'G']
+```
+如果不给slice()传递任何参数，它就会从头到尾截取所有元素。利用这一点，我们可以很容易地复制一个Array：
+```js
+var arr = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+var aCopy = arr.slice();
+aCopy; // ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+aCopy === arr; // false
+```
+
+### Push & Pop
+- push()向Array的末尾添加若干元素
+- pop()则把Array的最后一个元素删除
+```js
+var arr = [1, 2];
+arr.push('A', 'B'); // 返回Array新的长度: 4
+arr; // [1, 2, 'A', 'B']
+arr.pop(); // pop()返回'B'
+arr; // [1, 2, 'A']
+arr.pop(); arr.pop(); arr.pop(); // 连续pop 3次
+arr; // []
+arr.pop(); // 空数组继续pop不会报错，而是返回undefined
+arr; // []
+```
+- unshift和shift:
+  - unshift: 往array头部添加若干元素
+  - shift: 把array的第一个元素删掉
+```js
+var arr = [1, 2];
+arr.unshift('A', 'B'); // 返回Array新的长度: 4
+arr; // ['A', 'B', 1, 2]
+arr.shift(); // 'A'
+arr; // ['B', 1, 2]
+arr.shift(); arr.shift(); arr.shift(); // 连续shift 3次
+arr; // []
+arr.shift(); // 空数组继续shift不会报错，而是返回undefined
+arr; // []
+```
+- sort()
+```js
+arr.sort();
+```
+- reverse()
+```js
+arr.reverse(); 
+```
+- splice():
+splice()方法是修改Array的“万能方法”，它可以从指定的索引开始删除若干元素，然后再从该位置添加若干元素：
+```js
+var arr = ['Microsoft', 'Apple', 'Yahoo', 'AOL', 'Excite', 'Oracle'];
+// 从索引2开始删除3个元素,然后再添加两个元素:
+arr.splice(2, 3, 'Google', 'Facebook'); // 返回删除的元素 ['Yahoo', 'AOL', 'Excite']
+arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
+// 只删除,不添加:
+arr.splice(2, 2); // ['Google', 'Facebook']
+arr; // ['Microsoft', 'Apple', 'Oracle']
+// 只添加,不删除:
+arr.splice(2, 0, 'Google', 'Facebook'); // 返回[],因为没有删除任何元素
+arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
+```
+
+- concat()
+concat()方法把当前的Array和另一个Array连接起来，并返回一个新的Array
+```js
+var arr = ['A', 'B', 'C'];
+var added = arr.concat([1, 2, 3]);
+added; // ['A', 'B', 'C', 1, 2, 3]
+arr; // ['A', 'B', 'C']
+```
+- join
+join()方法是一个非常实用的方法，它把当前Array的每个元素都用指定的字符串连接起来，然后返回连接后的字符串：
+```js
+var arr = ['A', 'B', 'C', 1, 2, 3];
+arr.join('-'); // 'A-B-C-1-2-3'
+```
+
+
+## 循环遍历
 请利用循环遍历数组中的每个名字，并显示Hello, xxx!：
 ```js
 var arr = ['Bart', 'Lisa', 'Adam'];
@@ -65,6 +250,8 @@ console.log(`Hello,${arr[i]}`);
 i++;
 }
 ```
+
+
 
 ### Generator
 for ... of ... vs. for .. in ..:
